@@ -1,5 +1,4 @@
 use anyhow::{Context, Result, anyhow};
-use bincode::{deserialize_from, serialize_into};
 use directories::ProjectDirs;
 use serde::Deserialize;
 use skimple::SkimpleMatcher;
@@ -8,6 +7,7 @@ use std::fs;
 use std::fs::{OpenOptions, create_dir_all};
 use std::io::{BufReader, BufWriter};
 use std::time::SystemTime;
+use wincode::{deserialize_from, serialize_into};
 
 pub struct StationsManager {
     stations: Vec<String>,
@@ -94,7 +94,7 @@ impl StationsManager {
             create_dir_all(&app_dir.cache_dir())?;
         }
 
-        let mut file = BufWriter::new(
+        let file = BufWriter::new(
             OpenOptions::new()
                 .write(true)
                 .create(true)
@@ -102,7 +102,7 @@ impl StationsManager {
                 .open(app_dir.cache_dir().join("stations"))?,
         );
 
-        serialize_into(&mut file, stations)?;
+        serialize_into(file, stations)?;
         Ok(())
     }
 
@@ -119,13 +119,13 @@ impl StationsManager {
             return Err(anyhow!("Station name cache too old"));
         }
 
-        let mut f = BufReader::new(
+        let f = BufReader::new(
             OpenOptions::new()
                 .read(true)
                 .open(app_dir.cache_dir().join("stations"))?,
         );
 
-        let stations: Vec<String> = deserialize_from(&mut f)?;
+        let stations: Vec<String> = deserialize_from(f)?;
         Ok(stations)
     }
 }

@@ -10,7 +10,7 @@ use crate::stations::StationsManager;
 use crate::traits::{PrettyPrint, PrettyPrintWithMode};
 use anyhow::{Context, Result};
 use clap::{CommandFactory, Parser, Subcommand};
-use clap_complete::{generate, Shell};
+use clap_complete::{Shell, generate};
 use colored::Colorize;
 use std::io;
 

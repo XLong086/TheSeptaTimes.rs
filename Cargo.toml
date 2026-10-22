@@ -1,6 +1,6 @@
 [package]
 name = "the-septa-times"
-version = "0.12.4"
+version = "0.12.5"
 edition = "2024"
 description = "A SEPTA app for the terminal"
 homepage = "https://github.com/dotzenith/TheSeptaTimes.rs"
@@ -13,8 +13,8 @@ name = "tst"
 path = "src/main.rs"
 
 [dependencies]
-colored = "2"
-bincode = "1.3.3"
+colored = "3"
+wincode = "0.6.3"
 anyhow = "1.0.75"
 clap = { version = "4.4.9", features = ["cargo", "derive"] }
 clap_complete = "4.5"

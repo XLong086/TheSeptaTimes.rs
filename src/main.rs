@@ -4,7 +4,7 @@ mod stations;
 mod traits;
 mod utils;
 
-use crate::septa::{Arrivals, NextToArrive, TrainSchedule};
+use crate::septa::{Arrivals, NextToArrive, TrainSchedule, Transit};
 use crate::septum::{ScheduleDirection, ScheduleMode, ScheduleOuter, SeptumMisc};
 use crate::stations::StationsManager;
 use crate::traits::{PrettyPrint, PrettyPrintWithMode};
@@ -56,6 +56,10 @@ enum Commands {
         /// Train number
         number: String,
     },
+
+    /// Find bus and trolley vehicles, stops, and schedules
+    #[command(subcommand)]
+    Transit(Transit),
 
     /// Get all valid station names
     Stations,
@@ -129,11 +133,11 @@ fn main() {
 }
 
 fn run() -> Result<()> {
-    let mut stations = StationsManager::new();
     let cli = Cli::parse();
 
     match cli.command {
         Commands::Next { from, to, count } => {
+            let mut stations = StationsManager::new();
             let matching_from = stations
                 .fuzzy_search(&from)
                 .context("Invalid station, please use `tst stations` for all valid station names")?;
@@ -144,6 +148,7 @@ fn run() -> Result<()> {
             result.print();
         }
         Commands::Arrivals { station, count } => {
+            let mut stations = StationsManager::new();
             let matching_station = stations
                 .fuzzy_search(&station)
                 .context("Invalid station, please use `tst stations` for all valid station names")?;
@@ -155,8 +160,9 @@ fn run() -> Result<()> {
 
             result.print();
         }
+        Commands::Transit(command) => command.run()?,
         Commands::Stations => {
-            for station in stations.get_stations().iter() {
+            for station in StationsManager::new().get_stations() {
                 println!("{station}");
             }
         }

@@ -2,7 +2,7 @@
 
 ## ❖ TheSeptaTimes.rs
 
-TheSeptaTimes.rs is an easy-to-use commandline utility to fetch information about regional SEPTA trains
+TheSeptaTimes.rs is a command-line utility for SEPTA regional trains, buses, and trolleys.
 
   <img src="https://assets.danshu.co/TheSeptaTimes/septa.gif" alt="septa gif">
 
@@ -55,6 +55,7 @@ Commands:
   next         Search for the next train going from an origin to a destination
   arrivals     Find the next arrivals at a given train station
   train        Track a given train
+  transit      Find bus and trolley vehicles, stops, and schedules
   stations     Get all valid station names
   extra        All of the extra endpoints added by Septum
   completion   Generate shell completions
@@ -87,6 +88,16 @@ tst arrivals '30th Street Station' --count 6
 ```sh
 tst train 9374
 ```
+
+#### Find buses and trolleys
+```sh
+tst transit vehicles 17     # Live vehicles on route 17
+tst transit stops 17        # Stop IDs and names on that route
+tst transit stops T4        # Stop IDs and names on the T4 trolley
+tst transit schedule 10263  # Scheduled departures for all routes at this stop
+```
+The same stop name can have different IDs by direction. Check the destination in the schedule
+for the ID you selected.
 
 #### Get all valid train station names:
 ```sh
